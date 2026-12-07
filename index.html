@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EXPORT PART INSPECTION SYSTEM</title>
+<style>
+:root{--blue:#315b9a;--blue2:#24477c;--green:#8bd33f;--ink:#18365f;--bg:#f2f5fa}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#fff;color:#172b45}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:7px;padding:10px 15px;font-weight:700}
+.topline{position:sticky;top:0;z-index:110;height:48px;padding:7px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd;font-size:13px;background:#fff;isolation:isolate;box-shadow:0 2px 5px #172b4510}
+.topline button{background:#fff1c9;border:1px solid #b6a46b;color:#233}
+.copyright{margin-left:auto;text-align:right;color:#68778b;font-weight:700;position:relative;z-index:1}
+.brand{position:sticky;top:48px;z-index:99;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;min-height:72px;gap:12px}
+.brand-left{display:flex;align-items:center;gap:12px;min-width:0}
+.brandname{font-size:clamp(19px,3vw,30px);letter-spacing:.3px}.logo{font-weight:900;color:#f11;font-style:italic;font-size:clamp(20px,3vw,31px);margin-right:4px}
+.company-logo{max-width:150px;max-height:54px;width:auto;height:auto;object-fit:contain;background:#fff;border-radius:5px;padding:3px}
+.gear{font-size:29px;background:transparent;color:#00e5ff;padding:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:16px}
+.hero{background:#e4f0df;padding:18px 20px;margin:0 0 16px;display:flex;gap:16px;align-items:center}
+.hero .symbol{font-size:38px}.hero h2{margin:0 0 6px;font-size:24px;color:#111}.hero p{margin:0}
+.panel{border:1px solid #d4dce8;border-radius:10px;margin:14px 0;overflow:hidden;background:#fff;box-shadow:0 2px 8px #1d355710}
+.panelhead{background:var(--blue);color:white;padding:11px 15px;font-size:18px;font-weight:700;display:flex;justify-content:space-between}.accordion{width:100%;border-radius:0;text-align:left;align-items:center}.accordion .chevron{margin-left:auto}.guide-text{white-space:normal;line-height:1.75}.guide-editor-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}.guide-editor-toolbar button{padding:7px 11px;background:#f1f5f9;border:1px solid #cbd5e1;color:#18365f;min-width:38px}.guide-editor-toolbar input[type=color]{width:42px;height:34px;padding:2px;border:1px solid #aeb9c8;border-radius:6px;background:#fff}.rich-editor{min-height:180px;padding:12px;border:1px solid #aeb9c8;border-radius:7px;background:#fff;line-height:1.65;outline-color:#315b9a;white-space:pre-wrap}.rich-editor:focus{border-color:#315b9a;box-shadow:0 0 0 2px #315b9a20}.rich-editor ul,.rich-editor ol{padding-left:24px}
+.panelbody{padding:16px}.instructions{line-height:1.65}.instructions ol{padding-left:22px}.instructions strong{color:#174e8d}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.primary{background:var(--green);border:1px solid #5c9a2a;color:#111;font-size:18px;padding:13px 22px}.secondary{background:#fff1c9;border:1px solid #b6a46b;color:#172b45}.bluebtn{background:#2863a5;color:#fff}.danger{background:#c93d3d;color:white}.muted{color:#68778b;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-weight:700;color:var(--ink);font-size:14px}.field input,.field select,.field textarea{border:1px solid #aeb9c8;border-radius:7px;padding:10px;background:#fff;min-width:0;width:100%}.field textarea{min-height:90px;resize:vertical}
+.formrow{display:grid;grid-template-columns:180px 1fr;gap:10px;align-items:center;margin:10px 0}.formrow label{font-weight:700;color:var(--ink)}.formrow input,.formrow select{padding:10px;border:1px solid #aeb9c8;border-radius:7px;width:100%}
+.hidden{display:none!important}.spisframe{width:100%;height:min(75vh,850px);border:1px solid #ccd4df;border-radius:6px;background:#f7f8fa}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:15px 0}.stat{padding:17px;border-radius:10px;color:white;min-height:88px}.stat small{display:block;opacity:.9}.stat b{font-size:27px;display:block;margin-top:6px}.s1{background:#34465e}.s2{background:#168552}.s3{background:#c83d3d}.s4{background:#2868ae}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;border-bottom:1px solid #e0e6ef;text-align:left}th{background:#edf3fa;color:#284b78}tr:hover td{background:#fafcff}.tablewrap{overflow-x:auto}
+.notice{padding:11px 14px;border-radius:7px;background:#edf5ff;border:1px solid #cbdcf1;color:#234b78;margin:10px 0}
+.badge{padding:4px 8px;border-radius:20px;font-size:12px;font-weight:bold}.ok{background:#dff5e7;color:#16713c}.ng{background:#ffe2e2;color:#a32121}
+.footer{text-align:center;color:#738096;font-size:12px;padding:20px}
+/* Mode baca SPIS: gunakan seluruh area layar tanpa mengubah data master/PDF. */
+body.spis-fullscreen{overflow:hidden;background:#202124}
+body.spis-fullscreen .topline,body.spis-fullscreen>.brand{display:none!important}
+body.spis-fullscreen main.wrap{max-width:none;width:100%;height:100dvh;margin:0;padding:0;}
+body.spis-fullscreen #viewspis{height:100dvh;display:flex;flex-direction:column;background:#202124;}
+body.spis-fullscreen #viewspis>.actions:first-child{flex:0 0 auto;margin:0;padding:7px 10px;background:#fff;gap:8px}
+body.spis-fullscreen #viewspis h3{display:none}
+body.spis-fullscreen #spisInfo{flex:0 0 auto;margin:0;border-radius:0;padding:7px 12px;font-size:13px}
+body.spis-fullscreen #spisFrame{display:block;flex:1 1 auto;width:100%;height:auto;min-height:0;border:0;border-radius:0;background:#202124}
+body.spis-fullscreen #viewspis>.actions:last-child{flex:0 0 auto;margin:0;padding:9px 12px;background:#fff}
+body.spis-fullscreen #viewspis>.actions:last-child button{width:100%;font-size:17px;padding:13px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.formrow{grid-template-columns:1fr;gap:5px}.brand{padding:12px}.brand-left{gap:8px}.company-logo{max-width:90px;max-height:42px}.logo{font-size:18px}.brandname{font-size:17px}.wrap{padding:10px}.panelbody{padding:12px}.actions button{flex:1}.spisframe{height:65vh}}
+@media print{.topline,.brand,.no-print,.footer{display:none!important}.wrap{max-width:none;padding:0}.panel{box-shadow:none;border:0}.panelhead{background:#fff;color:#111;border-bottom:1px solid #111}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="topline"><button onclick="showPage('home')">⌂ Home</button><span class="copyright">© Quality System 2026</span></div>
+<header class="brand"><div class="brand-left"><img id="companyLogo" class="company-logo hidden" alt="Logo Perusahaan"><span id="defaultLogo" class="logo">◖ KYORAKU</span><span class="brandname">EXPORT PART INSPECTION SYSTEM</span></div><button class="gear" title="Pengaturan" aria-label="Pengaturan" onclick="adminLogin()">⚙</button></header>
+<div id="loginGate" style="position:fixed;inset:0;z-index:999;background:#edf2f8;display:flex;align-items:center;justify-content:center;padding:20px">
+ <div style="background:white;border:1px solid #cbd5e1;border-radius:14px;box-shadow:0 8px 30px #18365f22;width:min(420px,100%);padding:28px">
+  <h2 style="color:#315b9a;margin-top:0">EXPORT PART INSPECTION SYSTEM</h2><p>Login untuk melanjutkan.</p>
+  <form id="loginForm"><div class="field"><label>Username</label><input id="loginUser" autocomplete="username" required></div><br><div class="field"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" required></div><div class="actions"><button class="primary" type="submit" style="width:100%">Login</button></div><div id="loginError" class="muted" style="color:#b32626"></div></form>
+ </div>
+</div>
+<main class="wrap">
+<section id="home" class="page">
+ <div class="hero"><div class="symbol">📋</div><div><h2>Pengecheckan Part Export</h2><p>PT. Kyoraku Blowmolding Indonesia</p></div></div>
+ <div class="panel"><button type="button" class="panelhead accordion" onclick="toggleGuide('guideUsage',this)" aria-expanded="true">📖 Cara Penggunaan Aplikasi <span class="chevron">⌃</span></button><div class="panelbody instructions" id="guideUsage"></div></div>
+ <div class="panel"><button type="button" class="panelhead accordion" onclick="toggleGuide('guideWork',this)" aria-expanded="true">📑 Instruksi Kerja <span class="chevron">⌃</span></button><div class="panelbody instructions" id="guideWork"></div></div>
+ <div class="actions"><button class="primary" onclick="newInspection()">Mulai Pengecheckan →</button><button class="secondary" onclick="showPage('dashboard')">Dashboard</button></div>
+</section>
+
+<section id="admin" class="page hidden">
+ <h2>Admin – MASTER SPIS</h2><div class="notice">Kelola data standar pemeriksaan (SPIS). Data disimpan pada database cloud Google dan disinkronkan ke seluruh pengguna.</div>
+ <div class="panel"><div class="panelhead">Master SPIS</div><div class="panelbody">
+ <form id="masterForm"><input type="hidden" id="masterId">
+ <div class="grid">
+ <div class="field"><label>Customer</label><input id="mCustomer" required placeholder="Nama customer"></div>
+ <div class="field"><label>Model</label><input id="mModel" required placeholder="Model"></div>
+ <div class="field"><label>Part Name</label><input id="mPartName" required placeholder="Part name"></div>
+ <div class="field"><label>Part No</label><input id="mPartNo" required placeholder="Part number"></div>
+ <div class="field"><label>Upload SPIS PDF</label><input id="mPdf" type="file" accept="application/pdf"></div>
+ </div><p class="muted" id="pdfHint">Upload PDF SPIS. File disimpan pada Google Sheets dan file PDF di Google Drive.</p>
+ <div class="actions"><button class="bluebtn" type="submit">Simpan Master</button><button type="button" class="secondary" onclick="resetMaster()">Reset</button></div>
+ </form></div></div>
+ <div class="panel"><div class="panelhead">Daftar Master SPIS</div><div class="panelbody tablewrap"><table><thead><tr><th>Customer</th><th>Model</th><th>Part Name</th><th>Part No</th><th>SPIS</th><th>Aksi</th></tr></thead><tbody id="masterRows"></tbody></table></div></div>
+ <div class="panel"><div class="panelhead">Pengaturan Login User & Admin</div><div class="panelbody">
+ <p class="muted">Ganti username/password login aplikasi dan password admin. Pengaturan disimpan pada Google Sheets dan file PDF di Google Drive.</p>
+ <form id="credentialForm"><div class="grid">
+ <div class="field"><label>Username User</label><input id="cfgUser" required></div><div class="field"><label>Password User Baru</label><input id="cfgUserPass" type="password" placeholder="Kosong = tidak diubah"></div>
+ <div class="field"><label>Username Admin</label><input id="cfgAdmin" required></div><div class="field"><label>Password Admin Baru</label><input id="cfgAdminPass" type="password" placeholder="Kosong = tidak diubah"></div>
+ </div><div class="actions"><button class="bluebtn" type="submit">Simpan Login</button></div></form></div></div>
+ <div class="panel"><div class="panelhead">Pengaturan Logo Perusahaan</div><div class="panelbody">
+ <p class="muted">Tambahkan atau ganti logo perusahaan yang tampil di bagian atas aplikasi. Logo disimpan pada Google Sheets dan file PDF di Google Drive.</p>
+ <div class="grid">
+  <div class="field"><label>Upload Logo Perusahaan</label><input id="logoUpload" type="file" accept="image/*"><span class="muted">Disarankan PNG/JPG dengan latar transparan atau putih.</span></div>
+  <div class="field"><label>Preview Logo</label><div style="min-height:70px;display:flex;align-items:center"><img id="logoPreview" alt="Preview logo" style="max-width:180px;max-height:70px;object-fit:contain;display:none"><span id="logoPreviewFallback" class="logo">◖ KYORAKU</span></div></div>
+ </div>
+ <div class="actions"><button class="bluebtn" type="button" onclick="saveCompanyLogo()">Simpan Logo</button><button class="secondary" type="button" onclick="removeCompanyLogo()">Gunakan Logo Default</button></div>
+ </div></div>
+ <div class="panel"><div class="panelhead">Pengaturan Tampilan Beranda & Panduan</div><div class="panelbody">
+ <p class="muted">Edit isi Cara Penggunaan Aplikasi dan Instruksi Kerja. Bagian ini akan tampil di halaman depan dan dapat disembunyikan/ditampilkan oleh pengguna.</p>
+ <form id="guideForm"><div class="field"><label>Cara Penggunaan Aplikasi</label>
+ <div class="guide-editor-toolbar"><button type="button" title="Tebal" onclick="formatGuide('usageEditor','bold')"><b>B</b></button><button type="button" title="Miring" onclick="formatGuide('usageEditor','italic')"><i>I</i></button><label style="display:flex;align-items:center;gap:6px;font-weight:400">Warna tulisan <input type="color" value="#18365f" oninput="colorGuide('usageEditor',this.value)"></label><button type="button" onclick="formatGuide('usageEditor','removeFormat')">Hapus format</button></div>
+ <div id="usageEditor" class="rich-editor" contenteditable="true" role="textbox" aria-multiline="true" onkeyup="rememberGuideSelection('usageEditor')" onmouseup="rememberGuideSelection('usageEditor')"></div></div><br>
+ <div class="field"><label>Instruksi Kerja</label>
+ <div class="guide-editor-toolbar"><button type="button" title="Tebal" onclick="formatGuide('workEditor','bold')"><b>B</b></button><button type="button" title="Miring" onclick="formatGuide('workEditor','italic')"><i>I</i></button><label style="display:flex;align-items:center;gap:6px;font-weight:400">Warna tulisan <input type="color" value="#18365f" oninput="colorGuide('workEditor',this.value)"></label><button type="button" onclick="formatGuide('workEditor','removeFormat')">Hapus format</button></div>
+ <div id="workEditor" class="rich-editor" contenteditable="true" role="textbox" aria-multiline="true" onkeyup="rememberGuideSelection('workEditor')" onmouseup="rememberGuideSelection('workEditor')" style="min-height:260px"></div></div>
+ <div class="actions"><button class="bluebtn" type="submit">Simpan Pengaturan Panduan</button><button class="secondary" type="button" onclick="loadGuideEditors()">Muat Ulang</button></div></form>
+ </div></div>
+ <div class="actions"><button class="secondary" onclick="showPage('home')">Kembali ke Beranda</button></div>
+</section>
+
+<section id="inspection" class="page hidden">
+ <h2>Start Inspection</h2><div class="panel"><div class="panelhead">Data Inspection</div><div class="panelbody">
+ <form id="inspectionForm">
+ <div class="formrow"><label>1. Date</label><input id="iDate" type="date" required></div>
+ <div class="formrow"><label>2. Inspection</label><input id="iInspector" required placeholder="Nama inspector"></div>
+ <div class="formrow"><label>3. Customer</label><select id="iCustomer" required><option value="">Pilih Customer</option></select></div>
+ <div class="formrow"><label>4. Model / part</label><select id="iModel" required><option value="">Pilih Model / Part</option></select></div>
+ <div class="formrow"><label>5. Lot</label><input id="iLot" required placeholder="Nomor lot"></div>
+ <div class="actions"><button type="submit" class="primary">Lanjut ke Pemeriksaan →</button><button type="button" class="secondary" onclick="showPage('home')">Batal</button></div>
+ </form></div></div>
+</section>
+
+<section id="viewspis" class="page hidden">
+ <div class="actions no-print"><button class="secondary" onclick="showPage('inspection')">← Back</button><button class="bluebtn" onclick="openSpisNewTab()">Buka PDF</button><button class="secondary" onclick="toggleSpisFullscreen()">⛶ Full Screen</button></div>
+ <h3>View SPIS PDF</h3><div id="spisInfo" class="notice"></div><iframe id="spisFrame" class="spisframe" title="SPIS PDF"></iframe>
+ <div class="actions"><button class="primary" onclick="showPage('results')">Lanjut Pemeriksaan / Input Hasil →</button></div>
+</section>
+
+<section id="results" class="page hidden">
+ <div class="actions no-print"><button class="secondary" onclick="showPage('viewspis')">← Kembali ke SPIS</button></div>
+ <h2>Hasil Pengecheckan Part Export</h2><div id="resultInfo" class="notice"></div>
+ <div class="panel"><div class="panelhead">Inspection Result</div><div class="panelbody">
+ <form id="resultForm">
+ <div class="grid">
+ <div class="field"><label>Total Check</label><input id="rCheck" type="number" min="0" step="1" required></div>
+ <div class="field"><label>Total OK</label><input id="rOk" type="number" min="0" step="1" required></div>
+ <div class="field"><label>Total NG</label><input id="rNg" type="number" min="0" step="1" required></div>
+ <div class="field"><label>Inspection Note (optional)</label><textarea id="rNote" placeholder="Catatan inspeksi"></textarea></div>
+ </div><div id="validation" class="muted"></div>
+ <div class="actions"><button class="primary" type="submit">Submit Inspection</button><button class="secondary" type="reset">Reset</button></div>
+ </form></div></div>
+</section>
+
+<section id="dashboard" class="page hidden">
+ <div class="actions no-print"><button class="secondary" onclick="showPage('home')">⌂ Home</button><button class="bluebtn" onclick="exportCsv()">Export CSV</button></div>
+ <h2>Inspection Dashboard</h2>
+ <div class="panel"><div class="panelbody"><div class="grid">
+ <div class="field"><label>From date</label><input id="fFrom" type="date"></div><div class="field"><label>To date</label><input id="fTo" type="date"></div>
+ <div class="field"><label>Customer</label><select id="fCustomer"><option value="">All Customer</option></select></div><div class="field"><label>Model</label><input id="fModel" placeholder="Filter model"></div>
+ </div><div class="actions"><button class="bluebtn" onclick="renderDashboard()">Apply Filter</button><button class="secondary" onclick="clearFilters()">Reset Filter</button></div></div></div>
+ <div class="stats"><div class="stat s1"><small>Total inspection items</small><b id="dTotal">0</b></div><div class="stat s2"><small>Total OK</small><b id="dOk">0</b></div><div class="stat s3"><small>Total NG</small><b id="dNg">0</b></div><div class="stat s4"><small>NG Ratio</small><b id="dRatio">0.00%</b></div></div>
+ <div class="panel"><div class="panelhead">Inspection Summary</div><div class="panelbody tablewrap"><table><thead><tr><th>Date</th><th>Customer</th><th>Model / Part</th><th>Inspection</th><th>Lot</th><th>Check</th><th>OK</th><th>NG</th><th>NG Ratio</th><th>Aksi</th></tr></thead><tbody id="inspectionRows"></tbody></table></div></div>
+</section>
+</main>
+<div class="footer">EXPORT PART INSPECTION SYSTEM · PT. Kyoraku Blowmolding Indonesia</div>
+<script>
+const AUTH_KEY='epis_auth_v1';
+let auth=JSON.parse(localStorage.getItem(AUTH_KEY)||'null')||{user:'user',userPass:'user123',admin:'admin',adminPass:'admin123'};
+const KEY='epis_v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"masters":[],"records":[]}');
+let currentInspection=null, currentMaster=null, currentPdfUrl=null;
+const GUIDE_KEY='epis_guides_v1';
+const LOGO_KEY='epis_company_logo_v1';
+
+const DEFAULT_USAGE=`1. Buka aplikasi EXPORT PART INSPECTION SYSTEM. Pahami cara penggunaan aplikasi dan instruksi kerja.
+2. Pilih Mulai Pengecheckan untuk memulai pengecheckan part export. Masukkan Date, Nama Inspection, Customer, Model dan Lot.
+3. Klik Lanjut ke Pemeriksaan untuk melihat SPIS dan melakukan pengecekan part sesuai standar.
+4. Masukkan hasil pemeriksaan OK dan NG, lalu simpan hasil inspection.
+5. Lihat hasil pemeriksaan melalui Dashboard.`;
+const DEFAULT_WORK=`1. Part/produk setelah diprepare oleh bagian Delivery disimpan di dalam packaging standar Export (Modul).
+2. OQC melakukan pengecekan produk berdasarkan:
+   A. Label Internal dan Label Customer — Cek kesesuaian label dan actual produk.
+   B. Quantity Part — Hitung ulang quantity yang ada di dalam box / daisa.
+   C. Kelengkapan Childpart dan Appearance — Cek kelengkapan setiap childpart yang terdapat di produk dan appearance produknya.
+   D. Packaging — Cek actual packaging apakah sesuai standar, tidak sobek, tidak basah, dan sebagainya.
+3. Judgement QC:
+   - Jika NG, masukkan part ke box merah dan tempel label red card, kemudian informasikan kepada PIC preparation delivery part Export untuk dilakukan sortir dan pengecekan ulang. Part NG harus ditukar dengan part OK.
+   - Jika part OK, lanjut ke proses berikutnya.
+4. Jika semuanya sesuai, beri stamp “QC-Passed” pada label produk internal KBI.
+5. Mencatat hasil pengecekan part Export untuk record dokumen.`;
+let guides=JSON.parse(localStorage.getItem(GUIDE_KEY)||'null')||{usage:DEFAULT_USAGE,work:DEFAULT_WORK};
+
+let serverRev = 0;
+let isSyncing = false;
+let serverOnline = false;
+
+function updateSyncBadge(online, text){
+ let badge = document.getElementById('syncStatusBadge');
+ if(!badge){
+  const copyright = document.querySelector('.topline .copyright');
+  if(copyright){
+   badge = document.createElement('span');
+   badge.id = 'syncStatusBadge';
+   badge.style.cssText = 'margin-left:10px;padding:3px 9px;border-radius:12px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:5px;vertical-align:middle;';
+   copyright.parentNode.insertBefore(badge, copyright);
+  }
+ }
+ if(badge){
+  badge.style.background = online ? '#dcfce7' : '#fee2e2';
+  badge.style.color = online ? '#166534' : '#991b1b';
+  badge.style.border = online ? '1px solid #86efac' : '1px solid #fca5a5';
+  badge.textContent = text || (online ? '● Cloud Sinkron' : '● Mode Offline');
+ }
+}
+
+function getFullState(){
+ return {
+  db: db,
+  auth: auth,
+  guides: guides,
+  logo: localStorage.getItem(LOGO_KEY) || ''
+ };
+}
+
+function applyFullState(state){
+ if(!state || typeof state !== 'object') return;
+ if(state.db && typeof state.db === 'object'){
+  db = {
+   masters: Array.isArray(state.db.masters) ? state.db.masters : [],
+   records: Array.isArray(state.db.records) ? state.db.records : []
+  };
+  // Database utama disimpan di server; jangan menyalin PDF Base64 ke localStorage (kuota browser terbatas).
+ }
+ if(state.auth && typeof state.auth === 'object' && state.auth.user){
+  auth = state.auth;
+  localStorage.setItem(AUTH_KEY, JSON.stringify(auth));
+ }
+ if(state.guides && typeof state.guides === 'object'){
+  guides = state.guides;
+  localStorage.setItem(GUIDE_KEY, JSON.stringify(guides));
+ }
+ if(typeof state.logo === 'string'){
+  if(state.logo) localStorage.setItem(LOGO_KEY, state.logo);
+  else localStorage.removeItem(LOGO_KEY);
+ }
+ refreshActiveView();
+}
+
+function refreshActiveView(){
+ renderGuides();
+ applyCompanyLogo(localStorage.getItem(LOGO_KEY)||'');
+ const activePage = document.querySelector('.page:not(.hidden)');
+ if(!activePage) return;
+ if(activePage.id === 'admin'){
+  const editingId = document.getElementById('masterId')?.value;
+  if(!editingId) renderMasters();
+ } else if(activePage.id === 'inspection'){
+  const prevCust = document.getElementById('iCustomer')?.value;
+  const prevModel = document.getElementById('iModel')?.value;
+  populateInspection();
+  if(prevCust){
+   document.getElementById('iCustomer').value = prevCust;
+   populateModels();
+   if(prevModel) document.getElementById('iModel').value = prevModel;
+  }
+ } else if(activePage.id === 'dashboard'){
+  renderDashboard();
+ }
+}
+
+async function pullFromServer(forceInitIfEmpty=false){
+ if(isSyncing) return;
+ try{
+  const res = await fetch('/api/sync?rev=' + serverRev + '&_t=' + Date.now(), {cache:'no-store'});
+  if(!res.ok) throw new Error('HTTP ' + res.status);
+  const payload = await res.json();
+  serverOnline = true;
+  updateSyncBadge(true, '● Cloud Sinkron (Rev ' + (payload.rev || 0) + ')');
+  if(payload.empty){
+   if(forceInitIfEmpty && (db.masters.length || db.records.length || localStorage.getItem(LOGO_KEY))){
+    await pushToServer();
+   }
+   return;
+  }
+  if(payload.changed && payload.data){
+   serverRev = payload.rev || serverRev;
+   applyFullState(payload.data);
+  }
+ }catch(err){
+  serverOnline = false;
+  updateSyncBadge(false, '● Cloud Tidak Terhubung');
+ }
+}
+
+async function pushToServer(){
+ isSyncing = true;
+ try{
+  const res = await fetch('/api/sync', {
+   method: 'POST',
+   headers: {'Content-Type': 'application/json'},
+   body: JSON.stringify({data: getFullState()})
+  });
+  if(!res.ok) throw new Error('HTTP ' + res.status);
+  const payload = await res.json();
+  if(payload.rev) serverRev = payload.rev;
+  serverOnline = true;
+  updateSyncBadge(true, '● Cloud Sinkron (Rev ' + serverRev + ')');
+ }catch(err){
+  serverOnline = false;
+  updateSyncBadge(false, '● Gagal Sinkron ke Server');
+  console.warn('Sync push failed:', err);
+  return false;
+ }finally{
+  isSyncing = false;
+ }
+ return true;
+}
+
+function saveAuth(){
+ localStorage.setItem(AUTH_KEY,JSON.stringify(auth));
+ pushToServer();
+}
+function loginGate(){document.getElementById('loginGate').style.display='flex';}
+function logout(){document.getElementById('loginGate').style.display='flex';document.getElementById('loginForm').reset();}
+document.getElementById('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ await pullFromServer(true);
+ if(loginUser.value===auth.user&&loginPass.value===auth.userPass){
+  document.getElementById('loginGate').style.display='none';
+  loginError.textContent='';
+  showPage('home');
+ }else{
+  loginError.textContent='Username atau password salah.';
+ }
+});
+
+function applyCompanyLogo(data){
+ const img=document.getElementById('companyLogo'), fallback=document.getElementById('defaultLogo');
+ if(data){img.src=data;img.classList.remove('hidden');fallback.classList.add('hidden');}
+ else{img.removeAttribute('src');img.classList.add('hidden');fallback.classList.remove('hidden');}
+ const preview=document.getElementById('logoPreview'), previewFallback=document.getElementById('logoPreviewFallback');
+ if(preview){if(data){preview.src=data;preview.style.display='block';previewFallback.style.display='none';}
+ else{preview.removeAttribute('src');preview.style.display='none';previewFallback.style.display='inline';}}
+}
+function resizeLogoFile(file){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onerror=()=>reject(new Error('File logo tidak dapat dibaca.'));
+  reader.onload=()=>{
+   const img=new Image();
+   img.onerror=()=>reject(new Error('Format gambar logo tidak valid.'));
+   img.onload=()=>{
+    const maxW=600,maxH=300,scale=Math.min(1,maxW/img.width,maxH/img.height);
+    const canvas=document.createElement('canvas');
+    canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
+    const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,canvas.width,canvas.height);
+    resolve(canvas.toDataURL('image/png'));
+   };
+   img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+ });
+}
+async function saveCompanyLogo(){
+ const input=document.getElementById('logoUpload'),file=input.files[0];
+ if(!file){alert('Pilih file logo terlebih dahulu.');return;}
+ if(!file.type.startsWith('image/')){alert('File harus berupa gambar.');return;}
+ try{
+  const data=await resizeLogoFile(file);
+  localStorage.setItem(LOGO_KEY,data);
+  applyCompanyLogo(data);
+  input.value='';
+  await pushToServer();
+  alert('Logo perusahaan berhasil diperbarui & disinkronkan.');
+ }catch(err){alert(err.message||'Logo gagal disimpan.');}
+}
+async function removeCompanyLogo(){
+ localStorage.removeItem(LOGO_KEY);
+ document.getElementById('logoUpload').value='';
+ applyCompanyLogo('');
+ await pushToServer();
+ alert('Logo default berhasil digunakan kembali & disinkronkan.');
+}
+
+function sanitizeGuideHTML(html){
+ const doc=new DOMParser().parseFromString(String(html||''),'text/html');
+ const allowed=new Set(['B','STRONG','I','EM','U','BR','P','DIV','UL','OL','LI','SPAN']);
+ function clean(node){[...node.childNodes].forEach(child=>{if(child.nodeType===Node.ELEMENT_NODE){clean(child);if(!allowed.has(child.tagName)){child.replaceWith(...child.childNodes);return;}const color=child.tagName==='SPAN'?child.style.color:'';[...child.attributes].forEach(a=>child.removeAttribute(a.name));if(color&&/^#[0-9a-f]{6}$/i.test(color))child.style.color=color;}else if(child.nodeType!==Node.TEXT_NODE){child.remove();}});}
+ clean(doc.body);return doc.body.innerHTML;
+}
+function displayGuide(value){const str=String(value??'');return /<\/?(b|strong|i|em|u|br|p|div|ul|ol|li|span)\b/i.test(str)?sanitizeGuideHTML(str):esc(str).replace(/\n/g,'<br>')}
+function renderGuides(){document.getElementById('guideUsage').innerHTML='<div class="guide-text">'+displayGuide(guides.usage)+'</div>';document.getElementById('guideWork').innerHTML='<div class="guide-text">'+displayGuide(guides.work)+'</div>'}
+function toggleGuide(id,btn){const body=document.getElementById(id);body.classList.toggle('hidden');const open=!body.classList.contains('hidden');btn.setAttribute('aria-expanded',String(open));btn.querySelector('.chevron').textContent=open?'⌃':'⌄'}
+function loadGuideEditors(){usageEditor.innerHTML=displayGuide(guides.usage);workEditor.innerHTML=displayGuide(guides.work)}
+let guideSelection=null;
+function rememberGuideSelection(id){const sel=window.getSelection();if(sel&&sel.rangeCount&&document.getElementById(id).contains(sel.anchorNode))guideSelection={id,range:sel.getRangeAt(0).cloneRange()}}
+function restoreGuideSelection(id){const editor=document.getElementById(id);editor.focus();if(guideSelection?.id===id){const sel=window.getSelection();sel.removeAllRanges();sel.addRange(guideSelection.range)}}
+function formatGuide(id,command){restoreGuideSelection(id);document.execCommand(command,false,null);rememberGuideSelection(id)}
+function colorGuide(id,color){restoreGuideSelection(id);document.execCommand('foreColor',false,color);rememberGuideSelection(id)}
+document.getElementById('guideForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ guides={usage:sanitizeGuideHTML(usageEditor.innerHTML),work:sanitizeGuideHTML(workEditor.innerHTML)};
+ localStorage.setItem(GUIDE_KEY,JSON.stringify(guides));
+ renderGuides();
+ await pushToServer();
+ alert('Cara penggunaan dan instruksi kerja berhasil diperbarui & disinkronkan.');
+});
+
+async function save(){
+ // Simpan database utama ke backend cloud. PDF Base64 tidak disimpan di localStorage
+ // karena batas kuota browser dapat menyebabkan QuotaExceededError dan menghentikan proses simpan.
+ return await pushToServer();
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showPage(id){
+ document.body.classList.toggle('spis-fullscreen',id==='viewspis');
+ document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+ if(id==='admin'){renderMasters();loadGuideEditors();loadCredentialEditors();applyCompanyLogo(localStorage.getItem(LOGO_KEY)||'');}
+ if(id==='inspection')populateInspection();
+ if(id==='dashboard')renderDashboard();
+ window.scrollTo(0,0);
+}
+async function adminLogin(){
+ await pullFromServer(true);
+ let u=prompt('Username Admin:');if(u===null)return;
+ let p=prompt('Password Admin:');if(p===null)return;
+ if(u===auth.admin&&p===auth.adminPass)showPage('admin');
+ else alert('Username atau password admin salah.');
+}
+function loadCredentialEditors(){cfgUser.value=auth.user;cfgAdmin.value=auth.admin;cfgUserPass.value='';cfgAdminPass.value='';}
+document.getElementById('credentialForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ auth.user=cfgUser.value.trim();
+ auth.admin=cfgAdmin.value.trim();
+ if(cfgUserPass.value)auth.userPass=cfgUserPass.value;
+ if(cfgAdminPass.value)auth.adminPass=cfgAdminPass.value;
+ localStorage.setItem(AUTH_KEY,JSON.stringify(auth));
+ await pushToServer();
+ loadCredentialEditors();
+ alert('Pengaturan username/password berhasil disimpan & disinkronkan.');
+});
+async function uploadPdfToServer(file, masterId, cust, model){
+ const clean = s => String(s||'').replace(/[^a-zA-Z0-9_-]+/g,'_').replace(/^_+|_+$/g,'').slice(0,35);
+ const targetName = `${masterId}_${clean(cust)}_${clean(model)}.pdf`;
+ const res = await fetch('/api/upload_pdf', {
+  method: 'POST',
+  headers: {
+   'Content-Type': 'application/pdf',
+   'X-Filename': encodeURIComponent(targetName)
+  },
+  body: file
+ });
+ if(!res.ok){
+  let msg = 'HTTP ' + res.status;
+  try{ const j = await res.json(); if(j.error) msg = j.error; }catch(_){}
+  throw new Error('Gagal mengunggah PDF ke folder server: ' + msg);
+ }
+ return await res.json();
+}
+function resetMaster(){document.getElementById('masterForm').reset();document.getElementById('masterId').value='';document.getElementById('pdfHint').textContent='Upload PDF SPIS. File otomatis disimpan di Google Drive.'}
+document.getElementById('masterForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const form=e.currentTarget;
+ const submitBtn=form.querySelector('button[type="submit"]');
+ if(!form.reportValidity()) return;
+ if(submitBtn.disabled) return;
+ submitBtn.disabled=true;
+ const originalText=submitBtn.textContent;
+ submitBtn.textContent='Menyimpan...';
+ try{
+  await pullFromServer(false);
+  let id=document.getElementById('masterId').value||('M'+Date.now());
+  let old=db.masters.find(x=>x.id===id);
+  let pdf=old?.pdf||'';
+  let pdfName=old?.pdfName||'';
+  let file=document.getElementById('mPdf').files[0];
+  if(file){
+   const isPdf = file.type==='application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+   if(!isPdf){alert('File harus berformat PDF.');return}
+   if(file.size>50*1024*1024){alert('Ukuran PDF maksimal 50 MB.');return}
+   submitBtn.textContent='Mengunggah PDF...';
+   const up = await uploadPdfToServer(file, id, mCustomer.value.trim(), mModel.value.trim());
+   pdf = up.url;
+   pdfName = up.filename;
+  }
+  submitBtn.textContent='Menyimpan Data...';
+  let obj={id,customer:mCustomer.value.trim(),model:mModel.value.trim(),partName:mPartName.value.trim(),partNo:mPartNo.value.trim(),pdf,pdfName};
+  let ix=db.masters.findIndex(x=>x.id===id);
+  if(ix>=0)db.masters[ix]=obj;else db.masters.push(obj);
+  const synced=await save();
+  renderMasters();
+  if(synced){
+   resetMaster();
+   alert('Master SPIS & file PDF berhasil disimpan ke Google Drive dan tersinkron ke semua pengguna.');
+  }else{
+   alert('GAGAL menyimpan ke cloud. Periksa konfigurasi Google Apps Script dan Netlify.');
+  }
+ }catch(err){
+  console.error('Gagal menyimpan Master SPIS:',err);
+  alert('Master SPIS gagal disimpan: '+(err.message||err));
+ }finally{
+  submitBtn.disabled=false;
+  submitBtn.textContent=originalText;
+ }
+});
+function fileToData(file){return new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)})}
+function renderMasters(){let body=document.getElementById('masterRows');body.innerHTML=db.masters.map(m=>`<tr><td>${esc(m.customer)}</td><td>${esc(m.model)}</td><td>${esc(m.partName)}</td><td>${esc(m.partNo)}</td><td>${m.pdf?(m.pdf.startsWith('/spis_pdf/')?`<a href="${esc(m.pdf)}" target="_blank" rel="noopener">Ada PDF</a>`:'Ada PDF'):'Belum ada'}</td><td><button class="secondary" onclick="editMaster('${m.id}')">Edit</button> <button class="danger" onclick="deleteMaster('${m.id}')">Hapus</button></td></tr>`).join('')||'<tr><td colspan="6">Belum ada master SPIS.</td></tr>'}
+function editMaster(id){let m=db.masters.find(x=>x.id===id);if(!m)return;masterId.value=m.id;mCustomer.value=m.customer;mModel.value=m.model;mPartName.value=m.partName;mPartNo.value=m.partNo;pdfHint.textContent=m.pdf?'PDF SPIS tersimpan. Upload file baru jika ingin mengganti.':'Belum ada PDF.';window.scrollTo(0,0)}
+async function deleteMaster(id){if(confirm('Hapus master SPIS ini?')){await pullFromServer(false);db.masters=db.masters.filter(x=>x.id!==id);await save();renderMasters()}}
+function populateInspection(){let c=document.getElementById('iCustomer');c.innerHTML='<option value="">Pilih Customer</option>'+[...new Set(db.masters.map(m=>m.customer))].sort().map(x=>`<option>${esc(x)}</option>`).join('');document.getElementById('iDate').value=new Date().toISOString().slice(0,10);populateModels()}
+function populateModels(){let cust=iCustomer.value;let list=db.masters.filter(m=>!cust||m.customer===cust);iModel.innerHTML='<option value="">Pilih Model / Part</option>'+list.map(m=>`<option value="${m.id}">${esc(m.model)} — ${esc(m.partName)} (${esc(m.partNo)})</option>`).join('')}
+iCustomer.addEventListener('change',populateModels);
+async function newInspection(){await pullFromServer(false);if(!db.masters.length){alert('Master SPIS belum tersedia. Silakan login Admin dan input Master SPIS terlebih dahulu.');return}showPage('inspection')}
+function openSpisNewTab(){if(!currentMaster?.pdf){alert('PDF SPIS belum tersedia.');return}const w=window.open(currentMaster.pdf,'_blank','noopener');if(!w){alert('Browser memblokir tab baru. Izinkan pop-up atau gunakan tampilan PDF di halaman ini.')}}
+function toggleSpisFullscreen(){const el=document.getElementById('viewspis');if(!document.fullscreenElement&&el.requestFullscreen){el.requestFullscreen().catch(()=>{});}else if(document.fullscreenElement){document.exitFullscreen().catch(()=>{});}}
+function viewSpis(){let m=db.masters.find(x=>x.id===iModel.value);if(!m){alert('Pilih customer dan model/part terlebih dahulu.');return}currentMaster=m;document.getElementById('spisInfo').textContent=`${m.customer} | ${m.model} | ${m.partName} | Part No: ${m.partNo}`;let frame=document.getElementById('spisFrame');if(m.pdf){frame.src=m.pdf}else{frame.removeAttribute('src');alert('PDF SPIS belum diupload untuk master ini. Anda tetap dapat melanjutkan pemeriksaan.')}showPage('viewspis')}
+document.getElementById('inspectionForm').addEventListener('submit',e=>{e.preventDefault();let m=db.masters.find(x=>x.id===iModel.value);if(!m){alert('Pilih model/part.');return}currentMaster=m;currentInspection={date:iDate.value,inspector:iInspector.value.trim(),customer:m.customer,model:m.model,partName:m.partName,partNo:m.partNo,lot:iLot.value.trim(),masterId:m.id};resultInfo.textContent=`Tanggal: ${currentInspection.date} | Inspector: ${currentInspection.inspector} | Customer: ${m.customer} | Model: ${m.model} | Lot: ${currentInspection.lot}`;document.getElementById('spisInfo').textContent=`${m.customer} | ${m.model} | ${m.partName} | Part No: ${m.partNo}`;if(m.pdf){spisFrame.src=m.pdf}else{spisFrame.removeAttribute('src');spisInfo.textContent+=' | PDF SPIS belum tersedia untuk master ini.'}showPage('viewspis')});
+function viewSpisFromResults(){if(currentMaster?.pdf)spisFrame.src=currentMaster.pdf;showPage('viewspis')}
+document.getElementById('resultForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ let check=+rCheck.value,ok=+rOk.value,ng=+rNg.value;
+ if(check<0||ok<0||ng<0||ok+ng!==check){validation.textContent='Validasi: Total OK + Total NG harus sama dengan Total Check.';validation.style.color='#b32626';return}
+ await pullFromServer(false);
+ let rec={id:'R'+Date.now(),...currentInspection,check,ok,ng,note:rNote.value.trim(),createdAt:new Date().toISOString()};
+ db.records.push(rec);
+ await save();
+ alert('Hasil inspection berhasil disimpan & disinkronkan.');
+ resultForm.reset();
+ showPage('dashboard');
+});
+function filtered(){let a=db.records.slice();if(fFrom.value)a=a.filter(x=>x.date>=fFrom.value);if(fTo.value)a=a.filter(x=>x.date<=fTo.value);if(fCustomer.value)a=a.filter(x=>x.customer===fCustomer.value);if(fModel.value.trim())a=a.filter(x=>(x.model+' '+x.partName).toLowerCase().includes(fModel.value.trim().toLowerCase()));return a}
+function renderDashboard(){let fc=document.getElementById('fCustomer');let chosen=fc.value;fc.innerHTML='<option value="">All Customer</option>'+[...new Set(db.records.map(x=>x.customer))].sort().map(x=>`<option ${x===chosen?'selected':''}>${esc(x)}</option>`).join('');let a=filtered(),check=a.reduce((s,x)=>s+x.check,0),ok=a.reduce((s,x)=>s+x.ok,0),ng=a.reduce((s,x)=>s+x.ng,0);dTotal.textContent=check;dOk.textContent=ok;dNg.textContent=ng;dRatio.textContent=(check?ng/check*100:0).toFixed(2)+'%';inspectionRows.innerHTML=a.slice().reverse().map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.customer)}</td><td>${esc(x.model)}<br><small>${esc(x.partName)}</small></td><td>${esc(x.inspector)}</td><td>${esc(x.lot)}</td><td>${x.check}</td><td>${x.ok}</td><td>${x.ng}</td><td>${(x.check?x.ng/x.check*100:0).toFixed(2)}%</td><td><button class="secondary" onclick="recordDetail('${x.id}')">Detail</button> <button class="danger" onclick="deleteRecord('${x.id}')">Hapus</button></td></tr>`).join('')||'<tr><td colspan="10">Belum ada data inspection.</td></tr>'}
+function clearFilters(){fFrom.value='';fTo.value='';fCustomer.value='';fModel.value='';renderDashboard()}
+function recordDetail(id){let x=db.records.find(r=>r.id===id);if(x)alert(`Tanggal: ${x.date}\nInspector: ${x.inspector}\nCustomer: ${x.customer}\nModel: ${x.model}\nPart: ${x.partName} (${x.partNo})\nLot: ${x.lot}\nTotal Check: ${x.check}\nOK: ${x.ok}\nNG: ${x.ng}\nCatatan: ${x.note||'-'}`)}
+async function deleteRecord(id){if(confirm('Hapus data inspection ini?')){await pullFromServer(false);db.records=db.records.filter(x=>x.id!==id);await save();renderDashboard()}}
+function exportCsv(){let a=filtered();let cols=['date','inspector','customer','model','partName','partNo','lot','check','ok','ng','note'];let csv=[cols.join(','),...a.map(x=>cols.map(k=>'"'+String(x[k]??'').replace(/"/g,'""')+'"').join(','))].join('\r\n');let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});let u=URL.createObjectURL(blob),link=document.createElement('a');link.href=u;link.download='inspection-export.csv';link.click();URL.revokeObjectURL(u)}
+
+// Inisialisasi & Auto-Sync setiap 3 detik antar pengguna melalui cloud
+renderGuides();
+applyCompanyLogo(localStorage.getItem(LOGO_KEY)||'');
+showPage('home');
+loginGate();
+pullFromServer(true);
+setInterval(()=>{
+ if(document.visibilityState === 'visible'){
+  pullFromServer(false);
+ }
+}, 3000);
+</script>
+</body></html>

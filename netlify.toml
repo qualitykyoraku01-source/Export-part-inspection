@@ -1,0 +1,18 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/sync"
+  to = "/.netlify/functions/api?action=sync"
+  status = 200
+
+[[redirects]]
+  from = "/api/upload_pdf"
+  to = "/.netlify/functions/api?action=upload_pdf"
+  status = 200
+
+[[redirects]]
+  from = "/spis_pdf/*"
+  to = "/.netlify/functions/api?action=pdf&file=:splat"
+  status = 200
